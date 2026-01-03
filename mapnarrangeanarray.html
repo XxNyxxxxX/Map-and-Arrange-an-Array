@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Map and Arrange an Array</title>
+</head>
+
+<body>
+    <h2>Map and Arrange an Array</h2>
+
+    <p id="original"></p>
+    <p id="mapped"></p>
+    <p id="result"></p>
+
+    <button onclick="mapArray()">Map Array</button>
+    <button onclick="sortAscending()">Sort Ascending</button>
+    <button onclick="sortDescending()">Sort Descending</button>
+
+    <script>
+        let numbers = [2, 4, 6, 8, 10];
+        let mappedArray = [];
+
+        document.getElementById("original").innerHTML =
+            "Original Array: " + numbers;
+
+        function mapArray() {
+            mappedArray = numbers.map(function (num) {
+                return num * 3;
+            });
+
+            document.getElementById("mapped").innerHTML =
+                "Mapped Array (×3): " + mappedArray;
+        }
+
+        function sortAscending() {
+            let asc = [...mappedArray].sort(function (a, b) {
+                return a - b;
+            });
+
+            document.getElementById("result").innerHTML =
+                "Ascending Order: " + asc;
+        }
+
+        function sortDescending() {
+            let desc = [...mappedArray].sort(function (a, b) {
+                return b - a;
+            });
+
+            document.getElementById("result").innerHTML =
+                "Descending Order: " + desc;
+        }
+    </script>
+</body>
+
+</html>
